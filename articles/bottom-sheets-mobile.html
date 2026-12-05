@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>نوافذ سفلية أفضل على الهاتف: ما تعلمته من قياس الأبعاد — محمد الذاهبي</title>
+  <meta name="description" content="لماذا يختفي نصف شريط التبويبات في النوافذ السفلية، وكيف تُضبط أزرار الرأس ومؤشرات التحميل بالقياس على شاشة 390×844.">
+  <meta name="author" content="Mohammed AL-Dhahebi">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="نوافذ سفلية أفضل على الهاتف: ما تعلمته من قياس الأبعاد">
+  <meta property="og:description" content="لماذا يختفي نصف شريط التبويبات في النوافذ السفلية، وكيف تُضبط أزرار الرأس ومؤشرات التحميل بالقياس على شاشة 390×844.">
+  <meta property="og:image" content="https://mohammed-al-dhahebi.vercel.app/assets/images/blog/bottom-sheet.svg">
+  <meta name="theme-color" content="#0a0a0e">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="shortcut icon" href="../favicon.ico" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>
+    (function () {
+      var stored = null;
+      try { stored = localStorage.getItem('theme'); } catch (e) { /* storage blocked */ }
+      var theme = stored || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+</head>
+<body>
+  <div class="progress-bar" aria-hidden="true"></div>
+  <div class="article-layout">
+    <div class="article-topbar">
+      <a class="back-link" href="../index.html#blog">
+        <ion-icon name="arrow-forward-outline" aria-hidden="true"></ion-icon>
+        <span>كل المقالات</span>
+      </a>
+      <button class="theme-btn" type="button" id="themeToggle" aria-label="تبديل الوضع الليلي والنهاري">
+        <ion-icon name="moon-outline" class="icon-moon" aria-hidden="true"></ion-icon>
+        <ion-icon name="sunny-outline" class="icon-sun" aria-hidden="true"></ion-icon>
+      </button>
+    </div>
+
+    <article class="article-shell">
+      <figure class="article-hero">
+        <img src="../assets/images/blog/bottom-sheet.svg" alt="نوافذ سفلية أفضل على الهاتف: ما تعلمته من قياس الأبعاد" width="1200" height="675">
+      </figure>
+      <div class="article-kicker">
+        <span>تجربة المستخدم</span>
+        <time datetime="2026-10-30">30 أكتوبر 2026</time>
+        <span>قراءة ~6 دقائق</span>
+      </div>
+      <h1>نوافذ سفلية أفضل على الهاتف: ما تعلمته من قياس الأبعاد</h1>
+      <div class="article-body">
+      <p>في نافذة الأخبار داخل مولّد المقالات ظهر شريط تبويبات من سبعة أزرار، وكان المستخدم يرى نصفه فقط. الكود كان سليماً، والسبب أبسط من ذلك: الشريط كان داخل المنطقة القابلة للتمرير، فدفعه المحتوى إلى أسفل واختفى خلف الحدّ السفلي. لا شيء في CSS كان “معطوباً”، لكن التخطيط كان يضع العنصر في المكان الخطأ.</p>
+
+      <h2>القياس قبل الحكم</h2>
+      <p>بدل تخمين الأحجام، شغّلت نسخة Chromium بلا واجهة على مقاس 390×844 وسحبت مستطيلات العناصر فعلياً. النتيجة كانت مفيدة أكثر من أي وصف: الشريط كان بعرض 390 وارتفاع 80، والمحتوى يبدأ بعده مباشرة، والتبويبات السبعة كلها بعرض 90 وارتفاع 30.</p>
+      <pre><code>const r = el.getBoundingClientRect();
+// { x, y, width, height } — قارنها بحدود النافذة وليس بعينك</code></pre>
+
+      <h2>ثلاثة إصلاحات صغيرة، فرق كبير</h2>
+      <ol>
+        <li><strong>افصل الشريط عن منطقة التمرير.</strong> اجعله عنصراً ثابتاً في أعلى النافذة، وشبكة من أربعة أعمدة على الهاتف وسبعة على العرض الأوسع. التمرير يخص المحتوى وحده.</li>
+        <li><strong>صغّر الأزرار الدائرية إلى 28–30 بكسل.</strong> الأزرار الكبيرة تبدو “أنيقة” في المعاينة، لكنها تسرق مساحة الرأس وتتكدّس عندما يزيد عددها.</li>
+        <li><strong>أصلح مؤشر التحميل هندسياً.</strong> استخدم <code>top/left: 50%</code> مع <code>translate(-50%, -50%)</code>، واختر حجماً زوجياً (12px) داخل زر زوجي (28px) ليتمركز بلا كسور بكسل.</li>
+      </ol>
+      <pre><code>.sheet-icon-button.loading::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  width: 12px; height: 12px;
+  margin: 0;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+}</code></pre>
+      <p>لاحظ أن الهوامش السالبة القديمة كانت تزحزح المؤشر عند تغيّر حجم الزر. الطريقة الحسابية تعمل مع أي حجم دون تعديل.</p>
+
+      <h2>تفاصيل تُنسى عادة</h2>
+      <ul>
+        <li>حالة التحميل يجب أن تعطّل الزر وتمنع الضغط المزدوج، مع إبقاء شفافية الزر 1 حتى لا يبدو معطلاً.</li>
+        <li>أبقِ ارتفاع الرأس ثابتاً أثناء التحميل، وإلا قفز المحتوى عند ظهور المؤشر.</li>
+        <li>على الشاشات الصغيرة، اجعل الحشو الداخلي 10 بكسل بدل 14، وقلّل خط التبويبات إلى 10 بكسل مع اختبار أطول تسمية.</li>
+        <li>اختبر زر الإغلاق والرجوع في أقصى اليسار أو اليمين حسب الاتجاه، ولا تعتمد على موضع واحد.</li>
+      </ul>
+
+      <h2>الخلاصة</h2>
+      <p>النوافذ السفلية ليست مكاناً للزينة. هي مساحة عمل مصغّرة على شاشة صغيرة، وكل بكسل فيها محسوب. قِس، ثم اقصر، ثم قِس مرة أخرى. هذا الفارق بين واجهة “تبدو جميلة” وواجهة يستخدمها الناس فعلاً.</p>
+    
+      </div>
+      <div class="article-footer">
+        <span>بقلم محمد الذاهبي — مؤسس ModWeeb</span>
+        <a href="../index.html#contact">تواصل معي</a>
+      </div>
+    </article>
+  </div>
+
+  <script type="module" src="https://unpkg.com/ionicons@7.4.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.4.0/dist/ionicons/ionicons.js"></script>
+  <script src="../assets/js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>أداة محرر أكواد متكاملة من ModWeeb — محمد الذاهبي</title>
+  <meta name="description" content="بيئة تطوير خفيفة داخل المتصفح لمطوري Blogger: تمييز لغوي، إكمال تلقائي، معاينة فورية، وحفظ محلي للمشاريع.">
+  <meta name="author" content="Mohammed AL-Dhahebi">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="أداة محرر أكواد متكاملة من ModWeeb">
+  <meta property="og:description" content="بيئة تطوير خفيفة داخل المتصفح لمطوري Blogger: تمييز لغوي، إكمال تلقائي، معاينة فورية، وحفظ محلي للمشاريع.">
+  <meta property="og:image" content="https://mohammed-al-dhahebi.vercel.app/assets/images/blog/code-editor.png">
+  <meta name="theme-color" content="#0a0a0e">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="shortcut icon" href="../favicon.ico" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>
+    (function () {
+      var stored = null;
+      try { stored = localStorage.getItem('theme'); } catch (e) { /* storage blocked */ }
+      var theme = stored || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+</head>
+<body>
+  <div class="progress-bar" aria-hidden="true"></div>
+  <div class="article-layout">
+    <div class="article-topbar">
+      <a class="back-link" href="../index.html#blog">
+        <ion-icon name="arrow-forward-outline" aria-hidden="true"></ion-icon>
+        <span>كل المقالات</span>
+      </a>
+      <button class="theme-btn" type="button" id="themeToggle" aria-label="تبديل الوضع الليلي والنهاري">
+        <ion-icon name="moon-outline" class="icon-moon" aria-hidden="true"></ion-icon>
+        <ion-icon name="sunny-outline" class="icon-sun" aria-hidden="true"></ion-icon>
+      </button>
+    </div>
+
+    <article class="article-shell">
+      <figure class="article-hero">
+        <img src="../assets/images/blog/code-editor.png" alt="أداة محرر أكواد متكاملة من ModWeeb" width="1200" height="675">
+      </figure>
+      <div class="article-kicker">
+        <span>أدوات</span>
+        <time datetime="2026-08-24">24 أغسطس 2026</time>
+        <span>قراءة ~5 دقائق</span>
+      </div>
+      <h1>أداة محرر أكواد متكاملة من ModWeeb</h1>
+      <div class="article-body">
+      <p>أحياناً تحتاج بيئة تطوير سريعة وخفيفة لتجربة كود أو تعديل قالب، دون فتح محرر ثقيل أو إعداد مشروع كامل. من هذه الحاجة وُلد محرر الأكواد المتكامل على ModWeeb: ورشة عمل داخل المتصفح لمطوري Blogger ومنشئي المحتوى التقني.</p>
+
+      <h2>ما الذي يقدمه المحرر؟</h2>
+      <h3>تحرير ثلاثي اللغات</h3>
+      <p>تبويبات منفصلة لـ HTML وCSS وJavaScript، مع تمييز لغوي وإكمال تلقائي يساعد على الكتابة أسرع وبأخطاء أقل. الوضع الليلي مدمج لراحة العين أثناء العمل الطويل.</p>
+
+      <h3>معاينة فورية</h3>
+      <p>زر “تشغيل الكود” يبني النتيجة في نافذة معاينة مباشرة، وزر “إعادة تعيين” يعيد المحرر إلى حالته الافتراضية إذا أردت البدء من جديد.</p>
+
+      <h3>إدارة مشاريع محلية</h3>
+      <p>يمكن حفظ الأكواد التي تعمل عليها وإدارتها داخل المتصفح دون حساب. هذا مناسب لتجارب القوالب السريعة، لكنه ليس بديلاً عن نسخة احتياطية في Git للمشاريع المهمة.</p>
+
+      <h2>كيف تستخدمه باحتراف؟</h2>
+      <ol>
+        <li>اختر اللغة من التبويبات العلوية.</li>
+        <li>اكتب الكود واستفد من التمييز والإكمال.</li>
+        <li>شغّل المعاينة بعد كل تعديل مهم، لا في النهاية فقط.</li>
+        <li>احفظ نسخة محلية قبل أي تجربة كبيرة.</li>
+      </ol>
+
+      <h2>مسار التطوير</h2>
+      <ul>
+        <li><strong>v1.0:</strong> محرر أساسي بثلاث لغات.</li>
+        <li><strong>v1.5:</strong> تنفيذ فوري وحفظ المشاريع محلياً.</li>
+        <li><strong>v2.0:</strong> إكمال تلقائي، تحسين الأداء، وتوافق كامل مع الوضع الليلي.</li>
+      </ul>
+
+      <h2>لماذا محرر داخل المتصفح؟</h2>
+      <p>لأن معظم من يعدّل قوالب Blogger يعمل على أجهزة محدودة أو من الهاتف. بيئة لا تحتاج تثبيتاً ولا إعداداً تخفض حاجز التجربة، وتسمح بتجربة فكرة خلال دقيقة بدلاً من ربع ساعة. الهدف ليس منافسة المحررات الاحترافية، بل إزالة أول عائق أمام التجربة.</p>
+
+      <p>جرّب المحرر على موقع ModWeeb، وأخبرني ما الذي ينقصك فعلاً في سير عملك اليومي.</p>
+    
+      </div>
+      <div class="article-footer">
+        <span>بقلم محمد الذاهبي — مؤسس ModWeeb</span>
+        <a href="../index.html#contact">تواصل معي</a>
+      </div>
+    </article>
+  </div>
+
+  <script type="module" src="https://unpkg.com/ionicons@7.4.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.4.0/dist/ionicons/ionicons.js"></script>
+  <script src="../assets/js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>كيف تبني أداة ذكاء اصطناعي آمنة على GitHub Pages — محمد الذاهبي</title>
+  <meta name="description" content="فصل الواجهة الساكنة عن الخادم عبر Cloudflare Workers وAccess وKV لحماية مفاتيح النماذج عند نشر أداة ويب على GitHub Pages.">
+  <meta name="author" content="Mohammed AL-Dhahebi">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="كيف تبني أداة ذكاء اصطناعي آمنة على GitHub Pages">
+  <meta property="og:description" content="فصل الواجهة الساكنة عن الخادم عبر Cloudflare Workers وAccess وKV لحماية مفاتيح النماذج عند نشر أداة ويب على GitHub Pages.">
+  <meta property="og:image" content="https://mohammed-al-dhahebi.vercel.app/assets/images/blog/ai-tool-workers.svg">
+  <meta name="theme-color" content="#0a0a0e">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="shortcut icon" href="../favicon.ico" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>
+    (function () {
+      var stored = null;
+      try { stored = localStorage.getItem('theme'); } catch (e) { /* storage blocked */ }
+      var theme = stored || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+</head>
+<body>
+  <div class="progress-bar" aria-hidden="true"></div>
+  <div class="article-layout">
+    <div class="article-topbar">
+      <a class="back-link" href="../index.html#blog">
+        <ion-icon name="arrow-forward-outline" aria-hidden="true"></ion-icon>
+        <span>كل المقالات</span>
+      </a>
+      <button class="theme-btn" type="button" id="themeToggle" aria-label="تبديل الوضع الليلي والنهاري">
+        <ion-icon name="moon-outline" class="icon-moon" aria-hidden="true"></ion-icon>
+        <ion-icon name="sunny-outline" class="icon-sun" aria-hidden="true"></ion-icon>
+      </button>
+    </div>
+
+    <article class="article-shell">
+      <figure class="article-hero">
+        <img src="../assets/images/blog/ai-tool-workers.svg" alt="كيف تبني أداة ذكاء اصطناعي آمنة على GitHub Pages" width="1200" height="675">
+      </figure>
+      <div class="article-kicker">
+        <span>Cloudflare</span>
+        <time datetime="2026-11-18">18 نوفمبر 2026</time>
+        <span>قراءة ~7 دقائق</span>
+      </div>
+      <h1>كيف تبني أداة ذكاء اصطناعي آمنة على GitHub Pages</h1>
+      <div class="article-body">
+      <p>أول خطأ يقع فيه من يبني أداة ذكاء اصطناعي على GitHub Pages هو وضع مفتاح المزوّد داخل ملف JavaScript. الصفحة ساكنة، لكن الكود الذي تخدمه ساكن أيضاً: أي زائر يستطيع فتح أدوات المطوّر وقراءة المفتاح خلال ثوانٍ. GitHub Pages لا تنفّذ خادماً، لذلك لا يوجد مكان “مخفي” في الواجهة يمكن أن يحتفظ بالسر.</p>
+
+      <h2>الفصل الذي يجعل النشر آمناً</h2>
+      <p>الحل ليس تشفير المفتاح داخل الصفحة، بل إخراجه منها تماماً. بنيت مولّد المقالات على ثلاثة أجزاء واضحة:</p>
+      <ul>
+        <li><strong>واجهة ساكنة</strong> على GitHub Pages لا تعرف أي مفتاح، وتتحدث فقط مع نقطة نهاية واحدة.</li>
+        <li><strong>Worker</strong> يحمل مفاتيح المزوّدين كأسرار (Secrets) ولا يعيدها إلى المتصفح أبداً.</li>
+        <li><strong>تخزين</strong> في KV/D1 لاختيار النموذج النشط وسجل الاستهلاك وحدود المعدل.</li>
+      </ul>
+      <p>الواجهة ترسل الطلب إلى <code>/api/generate</code>، والـ Worker هو من يتحدث إلى المزوّد. لو تسرّبت الصفحة كاملة، لن يتسرّب معها شيء سوى عنوان الخادم.</p>
+
+      <h2>حماية المسارات الإدارية بـ Cloudflare Access</h2>
+      <p>ليست كل المسارات متساوية. مسار التوليد يخدم المستخدم، أما مسارات تغيير النموذج أو قراءة سجل الاستهلاك فهي إدارية. وضعتها خلف Cloudflare Access مع بريد المالك فقط، فتصل الطلبات غير المسجّلة إلى صفحة تسجيل الدخول قبل أن ترى الكود. الفحص داخل Worker يتحقق من رأس <code>Cf-Access-Jwt-Assertion</code> ومن الجمهور (AUD) قبل تنفيذ أي عملية إدارية.</p>
+      <blockquote>قاعدة عملية: أي مسار يغيّر إعداداً أو يقرأ بيانات استهلاك يجب أن يكون خلف مصادقة، وليس فقط خلف شرط في الواجهة.</blockquote>
+
+      <h2>التحقق من الأصل ليس مصادقة</h2>
+      <p>أضفت فحص <code>Origin</code> وقائمة نطاقات مسموحة، لكنه خط دفاع مساعد وليس بديلاً عن المصادقة. رأس Origin يُزيَّف خارج المتصفح بسهولة. وظيفته الحقيقية منع صفحات أخرى من استهلاك حدّك المجاني، وليس منع المهاجم العازم.</p>
+
+      <h2>حدود المعدل وحدود الطلب</h2>
+      <p>محدد معدل بسيط في KV لكل عنوان IP يمنع حلقات إعادة المحاولة التي تنهك الحصة في دقائق. أضفت أيضاً حداً لطول السياق وعدد الرسائل، لأن الطلبات الطويلة تكلف أكثر وتفشل أسرع. الأفضل أن ترفض الطلب برسالة مفهومة قبل أن يرفضه المزوّد بعد ثلاثين ثانية.</p>
+
+      <pre><code>const allowed = await rateLimit(env.KV, ip, 20, 60); // 20 طلباً في الدقيقة
+if (!allowed) return json({ error: 'too_many_requests' }, 429);</code></pre>
+
+      <h2>ما لا يجب فعله</h2>
+      <ul>
+        <li>وضع المفتاح في متغير يبدأ بـ <code>VITE_</code>؛ كل ما يبدأ بهذه البادئة يُضمَّن في الحزمة النهائية.</li>
+        <li>الادعاء أن التشفير المحلي بكلمة مرور “يحفظ السر”؛ هو يرفع العتبة فقط.</li>
+        <li>إرجاع المفاتيح المحفوظة من الخادم “للتأكد منها”؛ أعد حالة محفوظة/غير محفوظة فقط.</li>
+      </ul>
+
+      <h2>قائمة تحقق قبل النشر</h2>
+      <ol>
+        <li>ابحث في مجلد <code>dist</code> عن أي مفتاح حقيقي قبل الدفع.</li>
+        <li>تأكد أن المسارات الإدارية ترفض الطلب غير المصادق بـ 401/403.</li>
+        <li>اختبر رسالة الخطأ عند نفاد الحصة، ثم اختبر المسار البديل.</li>
+        <li>سجّل عدد الطلبات والرموز المستهلكة لتعرف كلفة كل عملية فعلياً.</li>
+      </ol>
+      <p>هذه البنية لا تجعل الأداة “آمنة” بمعنى مطلق، لكنها تجعل تسريب المفتاح غير ممكن من الواجهة، وهذا الفرق بين منتج يمكن نشره وأخرى يجب إيقافها بعد أول يوم.</p>
+    
+      </div>
+      <div class="article-footer">
+        <span>بقلم محمد الذاهبي — مؤسس ModWeeb</span>
+        <a href="../index.html#contact">تواصل معي</a>
+      </div>
+    </article>
+  </div>
+
+  <script type="module" src="https://unpkg.com/ionicons@7.4.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.4.0/dist/ionicons/ionicons.js"></script>
+  <script src="../assets/js/script.js"></script>
+</body>
+</html>

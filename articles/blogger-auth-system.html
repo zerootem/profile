@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>نظام مصادقة متكامل لمدونات بلوجر — محمد الذاهبي</title>
+  <meta name="description" content="مشروع نظام مصادقة وحسابات لمدونات Blogger مبني بـ SolidJS وVue وVite وTypeScript مع تسجيل دخول Google وإحصائيات وتنبيهات.">
+  <meta name="author" content="Mohammed AL-Dhahebi">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="نظام مصادقة متكامل لمدونات بلوجر">
+  <meta property="og:description" content="مشروع نظام مصادقة وحسابات لمدونات Blogger مبني بـ SolidJS وVue وVite وTypeScript مع تسجيل دخول Google وإحصائيات وتنبيهات.">
+  <meta property="og:image" content="https://mohammed-al-dhahebi.vercel.app/assets/images/blog/blogger-auth.png">
+  <meta name="theme-color" content="#0a0a0e">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="shortcut icon" href="../favicon.ico" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>
+    (function () {
+      var stored = null;
+      try { stored = localStorage.getItem('theme'); } catch (e) { /* storage blocked */ }
+      var theme = stored || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+</head>
+<body>
+  <div class="progress-bar" aria-hidden="true"></div>
+  <div class="article-layout">
+    <div class="article-topbar">
+      <a class="back-link" href="../index.html#blog">
+        <ion-icon name="arrow-forward-outline" aria-hidden="true"></ion-icon>
+        <span>كل المقالات</span>
+      </a>
+      <button class="theme-btn" type="button" id="themeToggle" aria-label="تبديل الوضع الليلي والنهاري">
+        <ion-icon name="moon-outline" class="icon-moon" aria-hidden="true"></ion-icon>
+        <ion-icon name="sunny-outline" class="icon-sun" aria-hidden="true"></ion-icon>
+      </button>
+    </div>
+
+    <article class="article-shell">
+      <figure class="article-hero">
+        <img src="../assets/images/blog/blogger-auth.png" alt="نظام مصادقة متكامل لمدونات بلوجر" width="1200" height="675">
+      </figure>
+      <div class="article-kicker">
+        <span>مشاريع</span>
+        <time datetime="2026-08-25">25 أغسطس 2026</time>
+        <span>قراءة ~6 دقائق</span>
+      </div>
+      <h1>نظام مصادقة متكامل لمدونات بلوجر</h1>
+      <div class="article-body">
+      <p>مدونات Blogger منصة قوية للنشر، لكنها تفتقر إلى طبقة مجتمع: لا ملفات أعضاء، ولا سجل دخول موحد، ولا إحصائيات تفاعل خاصة بالمدونة. مشروع <strong>blogger-auth-project</strong> جاء لسد هذه الفجوة كتطبيق مستقل يُحمَّل داخل القالب.</p>
+
+      <h2>الفكرة</h2>
+      <p>بدلاً من انتظار ميزة من المنصة، يُبنى النظام كتطبيق صغير يُضاف إلى القالب عبر وسم سكربت واحد، ويتصل بقاعدة بيانات خارجية. تبقى المدونة كما هي، ويضاف إليها ما يشبه “مركز أعضاء” خفيف.</p>
+
+      <h2>الميزات</h2>
+      <h3>المصادقة</h3>
+      <ul>
+        <li>تسجيل دخول عبر Google باستخدام Google Identity Services (OAuth 2.0).</li>
+        <li>إدارة الحساب: الاسم، النبذة، الصورة الشخصية.</li>
+        <li>تتبع الجلسة: المتصفح ونظام التشغيل ووقت الدخول، دون كشف البريد للعامة.</li>
+      </ul>
+
+      <h3>المجتمع</h3>
+      <p>قائمة أعضاء وملفات شخصية عامة تحجب البريد الإلكتروني تلقائياً، مع إمكانية إظهار النبذة فقط.</p>
+
+      <h3>مركز الإحصائيات</h3>
+      <p>عدد مرات الدخول ومدة الجلسة، رسم بياني لنشاط الأيام السبعة الماضية عبر Chart.js، وآخر مقال زاره المستخدم.</p>
+
+      <h3>التنبيهات والواجهة</h3>
+      <p>تنبيهات بأسلوب تطبيقات الويب التقدمية عبر Vue Sonner، وزر عائم مستقل عن حالة المصادقة.</p>
+
+      <h2>التقنيات</h2>
+      <ul>
+        <li><strong>SolidJS</strong> لواجهة سريعة وخفيفة.</li>
+        <li><strong>Vue 3</strong> لإدارة التنبيهات.</li>
+        <li><strong>Vite</strong> لبناء فوري وحجم صغير.</li>
+        <li><strong>TypeScript</strong> لضبط الأنواع وتقليل الأخطاء.</li>
+        <li><strong>Supabase</strong> كقاعدة PostgreSQL للملفات والجلسات والإحصائيات.</li>
+      </ul>
+
+      <h2>النشر والدمج</h2>
+      <ol>
+        <li>بناء المشروع ونشره على Cloudflare Pages أو أي استضافة ساكنة.</li>
+        <li>أخذ ملفات JavaScript وCSS الناتجة وإضافتها إلى قالب Blogger.</li>
+        <li>ضبط مفاتيح Supabase على الخادم، وتفعيل سياسات أمان مستوى الصف (RLS).</li>
+        <li>تقييد النطاقات المسموح لها باستخدام النظام عبر <code>allowedDomains</code>.</li>
+      </ol>
+
+      <h2>الأمان أولاً</h2>
+      <p>لا تُضمِّن مفاتيح Supabase في الواجهة، وفعّل RLS على كل جدول، وراجع الصلاحيات قبل نشر أي ميزة جديدة. نظام مصادقة بلا سياسات صف هو باب مفتوح بثياب أنيقة.</p>
+
+      <h2>ما تعلمته</h2>
+      <p>دمج تطبيق حديث داخل قالب قديم يعلّمك التواضع: لا تفترض توفر وحدات حديثة، ولا تتوقع أن كل متصفح يدعم كل واجهة. الاختبار على مدونات حقيقية، بمقاسات هواتف مختلفة، هو ما يكشف المشكلات قبل المستخدمين.</p>
+    
+      </div>
+      <div class="article-footer">
+        <span>بقلم محمد الذاهبي — مؤسس ModWeeb</span>
+        <a href="../index.html#contact">تواصل معي</a>
+      </div>
+    </article>
+  </div>
+
+  <script type="module" src="https://unpkg.com/ionicons@7.4.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.4.0/dist/ionicons/ionicons.js"></script>
+  <script src="../assets/js/script.js"></script>
+</body>
+</html>

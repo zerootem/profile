@@ -1,62 +1,45 @@
-# Nuxt Portfolio Template
+# محمد الذاهبي — الموقع الشخصي
 
-[![Nuxt UI](https://img.shields.io/badge/Made%20with-Nuxt%20UI-00DC82?logo=nuxt&labelColor=020420)](https://ui.nuxt.com)
+موقع شخصي عربي (RTL) لعرض أعمال ومشاريع **محمد الذاهبي (Mohammed AL-Dhahebi)**، مؤسس **ModWeeb**. بُني كموقع ساكن خفيف بلا أُطر عمل، مستوحى من قالب [vCard](https://github.com/codewithsadee/vcard-personal-portfolio) (MIT) وأُعيد تصميمه من الصفر باتجاه RTL ووضعين ليلي ونهاري.
 
-Use this template to create your own portfolio with [Nuxt UI](https://ui.nuxt.com).
+## البنية
 
-- [Live demo](https://portfolio-template.nuxt.dev/)
-- [Documentation](https://ui.nuxt.com/docs/getting-started/installation/nuxt)
-
-<a href="https://portfolio-template.nuxt.dev/" target="_blank">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://ui.nuxt.com/assets/templates/nuxt/portfolio-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="https://ui.nuxt.com/assets/templates/nuxt/portfolio-light.png">
-    <img alt="Nuxt Portfolio Template" src="https://ui.nuxt.com/assets/templates/nuxt/portfolio-light.png">
-  </picture>
-</a>
-
-## Quick Start
-
-```bash [Terminal]
-npm create nuxt@latest -- -t ui/portfolio
+```
+.
+├── index.html            # الصفحة الرئيسية (نبذة، سيرة، أعمال، مقالات، تواصل)
+├── articles/             # صفحات المقالات التقنية
+├── assets/
+│   ├── css/style.css     # نظام التصميم (متغيرات ألوان، RTL، تجاوب)
+│   ├── js/script.js      # التنقل، السمة، الفلاتر، نموذج التواصل
+│   └── images/           # الصورة الشخصية وأغلفة المشاريع والمقالات
+├── favicon.*             # أيقونات الموقع
+├── sitemap.xml
+└── vercel.json           # نشر ساكن على Vercel
 ```
 
-## Deploy your own
+## التطوير محلياً
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-name=portfolio&repository-url=https%3A%2F%2Fgithub.com%2Fnuxt-ui-templates%2Fportfolio&demo-image=https%3A%2F%2Fui.nuxt.com%2Fassets%2Ftemplates%2Fnuxt%2Fportfolio-dark.png&demo-url=https%3A%2F%2Fportfolio-template.nuxt.dev%2F&demo-title=Nuxt%20Portfolio%20Template&demo-description=A%20sleek%20portfolio%20template%20to%20showcase%20your%20work%2C%20skills%20and%20blog%20powered%20by%20Nuxt%20Content.)
-
-## Setup
-
-Make sure to install the dependencies:
+لا يحتاج تثبيت أي حزم. شغّل خادماً ساكناً من جذر المشروع:
 
 ```bash
-pnpm install
+python3 -m http.server 4173
+# ثم افتح http://localhost:4173/
 ```
 
-## Development Server
+## النشر
 
-Start the development server on `http://localhost:3000`:
+- **Vercel:** المشروع ملفات ساكنة فقط؛ `vercel.json` يثبّت الخروج إلى الجذر، لذا يكفي ربط المستودع وإعادة النشر.
+- **GitHub Pages:** يمكن نشره مباشرة من فرع `main` عبر إعداد Pages (Source: Deploy from a branch → `/ (root)`).
 
-```bash
-pnpm dev
-```
+النسخة القديمة المبنية على Nuxt محفوظة في الفرع `archive/nuxt-portfolio`.
 
-## Production
+## التخصيص
 
-Build the application for production:
+- **البيانات الشخصية:** قسم الهيدر في `index.html` (الاسم، الصورة، البريد، الهاتف).
+- **الألوان:** متغيرات `:root` و`[data-theme="light"]` في `assets/css/style.css`.
+- **المشاريع:** قائمة `.project-list` في `index.html` مع `data-category` للتصفية.
+- **المقالات:** أضف صفحة في `articles/` وبطاقة في صفحة المقالات ومساراً في `sitemap.xml`.
 
-```bash
-pnpm build
-```
+## الترخيص
 
-Locally preview production build:
-
-```bash
-pnpm preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
-
-## Renovate integration
-
-Install [Renovate GitHub app](https://github.com/apps/renovate/installations/select_target) on your repository and you are good to go.
+محتوى الموقع وأعماله © محمد الذاهبي. هيكل التصميم مستوحى من قالب vCard المرخّص بـ MIT بواسطة [codewithsadee](https://github.com/codewithsadee).

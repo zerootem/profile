@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>قالب بلوجر عربي حديث: من الخصائص المنطقية إلى الوضع الليلي — محمد الذاهبي</title>
+  <meta name="description" content="كيف تبني قالب Blogger يدعم RTL من أول سطر، مع متغيرات ألوان موحدة للوضعين الليلي والنهاري وهيدر يعمل على الهاتف.">
+  <meta name="author" content="Mohammed AL-Dhahebi">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="قالب بلوجر عربي حديث: من الخصائص المنطقية إلى الوضع الليلي">
+  <meta property="og:description" content="كيف تبني قالب Blogger يدعم RTL من أول سطر، مع متغيرات ألوان موحدة للوضعين الليلي والنهاري وهيدر يعمل على الهاتف.">
+  <meta property="og:image" content="https://mohammed-al-dhahebi.vercel.app/assets/images/blog/blogger-rtl.svg">
+  <meta name="theme-color" content="#0a0a0e">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="shortcut icon" href="../favicon.ico" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>
+    (function () {
+      var stored = null;
+      try { stored = localStorage.getItem('theme'); } catch (e) { /* storage blocked */ }
+      var theme = stored || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+</head>
+<body>
+  <div class="progress-bar" aria-hidden="true"></div>
+  <div class="article-layout">
+    <div class="article-topbar">
+      <a class="back-link" href="../index.html#blog">
+        <ion-icon name="arrow-forward-outline" aria-hidden="true"></ion-icon>
+        <span>كل المقالات</span>
+      </a>
+      <button class="theme-btn" type="button" id="themeToggle" aria-label="تبديل الوضع الليلي والنهاري">
+        <ion-icon name="moon-outline" class="icon-moon" aria-hidden="true"></ion-icon>
+        <ion-icon name="sunny-outline" class="icon-sun" aria-hidden="true"></ion-icon>
+      </button>
+    </div>
+
+    <article class="article-shell">
+      <figure class="article-hero">
+        <img src="../assets/images/blog/blogger-rtl.svg" alt="قالب بلوجر عربي حديث: من الخصائص المنطقية إلى الوضع الليلي" width="1200" height="675">
+      </figure>
+      <div class="article-kicker">
+        <span>Blogger</span>
+        <time datetime="2026-10-04">4 أكتوبر 2026</time>
+        <span>قراءة ~6 دقائق</span>
+      </div>
+      <h1>قالب بلوجر عربي حديث: من الخصائص المنطقية إلى الوضع الليلي</h1>
+      <div class="article-body">
+      <p>معظم قوالب Blogger العربية تبدأ من قالب إنجليزي، ثم يُضاف في آخر المشروع سطر <code>direction: rtl</code>. النتيجة هيكل يعمل تقنياً لكنه معكوس بصرياً: أيقونات في الجهة الخطأ، هوامش تتراكم على جانب واحد، وأسهم تشير عكس الحركة. دعم العربية ليس ترجمة نصوص؛ هو قرار معماري من السطر الأول.</p>
+
+      <h2>ابدأ بالخصائص المنطقية</h2>
+      <p>استبدل <code>margin-left</code> و<code>padding-right</code> بـ <code>margin-inline-start</code> و<code>padding-inline-end</code>. وبدل <code>left/right</code> في العناصر المثبتة استخدم <code>inset-inline-start</code>. عندها يعمل نفس الكود في العربية والإنجليزية دون ملف أنماط ثانٍ.</p>
+      <pre><code>.card { padding-inline: 16px; margin-block-end: 12px; }
+.badge { inset-inline-start: 10px; } /* يمين في RTL، يسار في LTR */</code></pre>
+      <p>هناك استثناءات يجب أن تبقى LTR دائماً: الأكواد، عناوين البريد، أرقام الهاتف، وأسماء الحزم. ضع عليها <code>dir="ltr"</code> صراحة بدل الاعتماد على اتجاه الصفحة.</p>
+
+      <h2>ألوان واحدة، وضعان</h2>
+      <p>أكبر سبب لانفصال الوضعين هو كتابة ألوان ثابتة داخل المكونات. اجمع كل لون في متغير على <code>:root</code>، ثم أعد تعريف المتغيرات فقط في الوضع الليلي:</p>
+      <pre><code>:root {
+  --bg: #f6f6f9; --surface: #fff; --text: #16171d;
+  --border: rgba(15,17,24,.1); --accent: #a9742a;
+}
+[data-theme="dark"] {
+  --bg: #0a0a0e; --surface: #14141a; --text: #f1f2f6;
+  --border: rgba(255,255,255,.09); --accent: #e9bd7a;
+}</code></pre>
+      <p>بهذه الطريقة يتبع كل قسم السمة تلقائياً، بما فيها الحقول والقوائم المنسدلة والفواصل، بلا قواعد منفصلة لكل عنصر.</p>
+
+      <h2>السمة في Blogger ليست صفحة واحدة</h2>
+      <p>قالب Blogger يحتوي صفحات المقالات والتسميات والأرشيف. إذا كان مفتاح السمة محفوظاً في <code>localStorage</code> فسيُقرأ في كل صفحة، لكن يجب تطبيقه قبل رسم الصفحة عبر سكربت صغير في <code>&lt;head&gt;</code>، وإلا ظهر وميض أبيض ثم انقلب داكناً. ولا تنسَ تحديث <code>theme-color</code> ليتوافق شريط المتصفح على الهاتف.</p>
+
+      <h2>هيدر ينكمش بدل أن يتكدّس</h2>
+      <ul>
+        <li>ارتفاع مصغّر على الهاتف، وشريط تنقل بأيقونات فقط عندما لا تكفي النصوص.</li>
+        <li>تأثير زجاجي خفيف مع <code>backdrop-filter</code> وحد سفلي رفيع بدل ظل ثقيل.</li>
+        <li>حدود القائمة المنسدلة محاذية لحدود الهيدر تماماً، لا زائدة ولا ناقصة.</li>
+        <li>أيقونات بسماكة موحدة (1.75px) وحجم متساوٍ، لأن التفاوت الصغير يُقرأ كخطأ.</li>
+      </ul>
+
+      <h2>الأداء جزء من التصميم</h2>
+      <p>القالب الذي يبدو جميلاً بعد أربع ثوانٍ من التحميل ليس جميلاً. استخدم خطوطاً بوزنين أو ثلاثة كحد أقصى، وصوراً بأبعاد محددة و<code>loading="lazy"</code>، وتجنّب مكتبات JavaScript كاملة لأجل سطرين. قالب سريع يعني احتفاظ القارئ، واحتفاظ القارئ يعني قراءات أكثر، لا مجرد درجة أعلى في اختبار.</p>
+
+      <h2>قائمة تحقق قصيرة</h2>
+      <ol>
+        <li>لا يوجد <code>left/right</code> في CSS المكونات.</li>
+        <li>كل الألوان متغيرات، والوضعان مُختبَران على كل صفحة.</li>
+        <li>الأكواد والأرقام معزولة باتجاه LTR.</li>
+        <li>الهاتف هو البيئة الافتراضية للاختبار، لا استثناء.</li>
+      </ol>
+    
+      </div>
+      <div class="article-footer">
+        <span>بقلم محمد الذاهبي — مؤسس ModWeeb</span>
+        <a href="../index.html#contact">تواصل معي</a>
+      </div>
+    </article>
+  </div>
+
+  <script type="module" src="https://unpkg.com/ionicons@7.4.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.4.0/dist/ionicons/ionicons.js"></script>
+  <script src="../assets/js/script.js"></script>
+</body>
+</html>

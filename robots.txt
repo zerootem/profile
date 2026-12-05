@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mohammed-al-dhahebi.vercel.app/sitemap.xml
