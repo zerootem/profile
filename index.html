@@ -1,525 +1,885 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="dark">
+<html lang="ar" dir="rtl">
+
 <head>
   <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>محمد الذاهبي — مطور واجهات ومؤسس ModWeeb</title>
-  <meta name="description" content="محمد الذاهبي (Mohammed AL-Dhahebi)، مطور واجهات ومؤسس ModWeeb. أبني أدوات ويب عربية بالذكاء الاصطناعي وقوالب Blogger حديثة، مع تركيز على تجربة المستخدم والأداء.">
+  <meta name="description" content="محمد الذاهبي (Mohammed AL-Dhahebi)، مطور واجهات ومؤسس ModWeeb. أدوات ويب عربية بالذكاء الاصطناعي وقوالب Blogger حديثة.">
   <meta name="author" content="Mohammed AL-Dhahebi">
-  <meta name="theme-color" content="#0f0f12">
-  <link rel="canonical" href="https://mohammed-al-dhahebi.vercel.app/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="محمد الذاهبي — مطور واجهات ومؤسس ModWeeb">
-  <meta property="og:description" content="أدوات ويب عربية بالذكاء الاصطناعي وقوالب Blogger حديثة، بتجربة مستخدم مدروسة.">
-  <meta property="og:image" content="https://mohammed-al-dhahebi.vercel.app/assets/images/avatar.jpg">
+  <meta property="og:description" content="أدوات ويب عربية بالذكاء الاصطناعي وقوالب Blogger حديثة.">
+  <meta property="og:image" content="https://mohammed-al-dhahebi.vercel.app/assets/images/my-avatar.jpg">
   <meta property="og:locale" content="ar_AR">
-  <meta name="twitter:card" content="summary_large_image">
 
   <link rel="shortcut icon" href="./favicon.ico" type="image/x-icon">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 
+  <link rel="stylesheet" href="./assets/css/style.css">
+  <link rel="stylesheet" href="./assets/css/rtl.css">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./assets/css/style.css">
-  <script>
-    (function () {
-      var stored = null;
-      try { stored = localStorage.getItem('theme'); } catch (e) { /* storage blocked */ }
-      var theme = stored || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-      document.documentElement.setAttribute('data-theme', theme);
-    })();
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
 </head>
 
 <body>
-  <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
 
-  <div class="layout">
+  <main>
 
-    <!-- ============ Sidebar ============ -->
+    <!-- #SIDEBAR -->
     <aside class="sidebar" data-sidebar>
-      <div class="sidebar-card">
+
+      <div class="sidebar-info">
+
         <figure class="avatar-box">
-          <img src="./assets/images/avatar.jpg" alt="صورة محمد الذاهبي" width="112" height="112" loading="eager">
-          <span class="status-dot" title="متاح للتواصل"></span>
+          <img src="./assets/images/my-avatar.jpg" alt="محمد الذاهبي" width="80">
         </figure>
 
         <div class="info-content">
-          <h1 class="name">محمد الذاهبي</h1>
-          <p class="name-latin">Mohammed AL-Dhahebi</p>
-          <p class="title">مطور واجهات ومؤسس <a href="https://modweeb.com" target="_blank" rel="noopener">ModWeeb</a></p>
+          <h1 class="name" title="محمد الذاهبي">محمد الذاهبي</h1>
+
+          <p class="title">مطور واجهات ومؤسس ModWeeb</p>
         </div>
 
-        <button class="info_more-btn" type="button" data-sidebar-btn aria-expanded="false" aria-controls="sidebarMore">
+        <button class="info_more-btn" data-sidebar-btn aria-expanded="false">
           <span>عرض معلومات التواصل</span>
-          <ion-icon name="chevron-down" aria-hidden="true"></ion-icon>
+
+          <ion-icon name="chevron-down"></ion-icon>
         </button>
+
       </div>
 
-      <div class="sidebar-info_more" id="sidebarMore">
+      <div class="sidebar-info_more">
+
         <div class="separator"></div>
 
         <ul class="contacts-list">
+
           <li class="contact-item">
-            <div class="icon-box"><ion-icon name="mail-outline" aria-hidden="true"></ion-icon></div>
+
+            <div class="icon-box">
+              <ion-icon name="mail-outline"></ion-icon>
+            </div>
+
             <div class="contact-info">
-              <p class="contact-title">البريد</p>
+              <p class="contact-title">البريد الإلكتروني</p>
+
               <a href="mailto:modweeb3@gmail.com" class="contact-link">modweeb3@gmail.com</a>
             </div>
+
           </li>
+
           <li class="contact-item">
-            <div class="icon-box"><ion-icon name="phone-portrait-outline" aria-hidden="true"></ion-icon></div>
+
+            <div class="icon-box">
+              <ion-icon name="phone-portrait-outline"></ion-icon>
+            </div>
+
             <div class="contact-info">
-              <p class="contact-title">الهاتف / واتساب</p>
+              <p class="contact-title">الهاتف</p>
+
               <a href="tel:+967779244322" class="contact-link" dir="ltr">+967 779 244 322</a>
             </div>
+
           </li>
+
           <li class="contact-item">
-            <div class="icon-box"><ion-icon name="location-outline" aria-hidden="true"></ion-icon></div>
+
+            <div class="icon-box">
+              <ion-icon name="location-outline"></ion-icon>
+            </div>
+
             <div class="contact-info">
               <p class="contact-title">الموقع</p>
+
               <address>اليمن — أعمل عن بُعد</address>
             </div>
+
           </li>
+
           <li class="contact-item">
-            <div class="icon-box"><ion-icon name="globe-outline" aria-hidden="true"></ion-icon></div>
+
+            <div class="icon-box">
+              <ion-icon name="globe-outline"></ion-icon>
+            </div>
+
             <div class="contact-info">
               <p class="contact-title">الموقع الرسمي</p>
+
               <a href="https://modweeb.com" class="contact-link" target="_blank" rel="noopener">modweeb.com</a>
             </div>
+
           </li>
+
         </ul>
 
         <div class="separator"></div>
 
         <ul class="social-list">
-          <li><a href="https://github.com/zerootem" class="social-link" target="_blank" rel="noopener" aria-label="GitHub — zerootem"><ion-icon name="logo-github"></ion-icon></a></li>
-          <li><a href="mailto:modweeb3@gmail.com" class="social-link" aria-label="البريد الإلكتروني"><ion-icon name="mail-outline"></ion-icon></a></li>
-          <li><a href="https://modweeb.com" class="social-link" target="_blank" rel="noopener" aria-label="موقع ModWeeb"><ion-icon name="globe-outline"></ion-icon></a></li>
+
+          <li class="social-item">
+            <a href="https://github.com/zerootem" class="social-link" target="_blank" rel="noopener" aria-label="GitHub">
+              <ion-icon name="logo-github"></ion-icon>
+            </a>
+          </li>
+
+          <li class="social-item">
+            <a href="mailto:modweeb3@gmail.com" class="social-link" aria-label="البريد الإلكتروني">
+              <ion-icon name="mail-outline"></ion-icon>
+            </a>
+          </li>
+
+          <li class="social-item">
+            <a href="https://modweeb.com" class="social-link" target="_blank" rel="noopener" aria-label="ModWeeb">
+              <ion-icon name="globe-outline"></ion-icon>
+            </a>
+          </li>
+
         </ul>
+
       </div>
+
     </aside>
 
-    <!-- ============ Main ============ -->
-    <div class="main-content" id="main">
+    <!-- #main-content -->
+    <div class="main-content">
 
-      <nav class="navbar" aria-label="التنقل الرئيسي">
+      <!-- #NAVBAR -->
+      <nav class="navbar">
+
         <ul class="navbar-list">
-          <li><button class="navbar-link active" type="button" data-nav-link data-target="about">نبذة</button></li>
-          <li><button class="navbar-link" type="button" data-nav-link data-target="resume">السيرة</button></li>
-          <li><button class="navbar-link" type="button" data-nav-link data-target="portfolio">الأعمال</button></li>
-          <li><button class="navbar-link" type="button" data-nav-link data-target="blog">المقالات</button></li>
-          <li><button class="navbar-link" type="button" data-nav-link data-target="contact">تواصل</button></li>
+
+          <li class="navbar-item">
+            <button class="navbar-link  active" data-nav-link data-target="about">نبذة عني</button>
+          </li>
+
+          <li class="navbar-item">
+            <button class="navbar-link" data-nav-link data-target="resume">السيرة</button>
+          </li>
+
+          <li class="navbar-item">
+            <button class="navbar-link" data-nav-link data-target="portfolio">الأعمال</button>
+          </li>
+
+          <li class="navbar-item">
+            <button class="navbar-link" data-nav-link data-target="blog">المقالات</button>
+          </li>
+
+          <li class="navbar-item">
+            <button class="navbar-link" data-nav-link data-target="contact">تواصل</button>
+          </li>
+
         </ul>
-        <button class="theme-btn" type="button" id="themeToggle" aria-label="تبديل الوضع الليلي والنهاري" title="تبديل الوضع">
-          <ion-icon name="moon-outline" class="icon-moon" aria-hidden="true"></ion-icon>
-          <ion-icon name="sunny-outline" class="icon-sun" aria-hidden="true"></ion-icon>
-        </button>
+
       </nav>
 
-      <!-- ============ ABOUT ============ -->
-      <article class="page active" data-page="about">
-        <header class="page-header">
+      <!-- #ABOUT -->
+      <article class="about  active" data-page="about">
+
+        <header>
           <h2 class="h2 article-title">نبذة عني</h2>
-          <p class="page-subtitle">أحوّل الأفكار المعقّدة إلى أدوات بسيطة يعمل بها الناس كل يوم.</p>
         </header>
 
         <section class="about-text">
           <p>
-            أنا <strong>محمد الذاهبي</strong>، مطور واجهات ومؤسس منصة <strong>ModWeeb (مود ويب)</strong>. أعمل منذ أكثر من ست سنوات
-            على بناء مواقع وأدوات ويب عربية، بدأت من تخصيص قوالب Blogger ثم توسّعت إلى تطوير أدوات كاملة
-            تجمع بين واجهة مدروسة وخادم آمن وخدمات الذكاء الاصطناعي.
+            أنا محمد الذاهبي، مطور واجهات ومؤسس منصة ModWeeb (مود ويب). أعمل منذ أكثر من ست سنوات على بناء مواقع
+            وأدوات ويب عربية، بدأت من تخصيص قوالب Blogger ثم توسّعت إلى تطوير أدوات كاملة تجمع بين واجهة مدروسة
+            وخادم آمن وخدمات الذكاء الاصطناعي.
           </p>
+
           <p>
             أركّز اليوم على منتجات صغيرة وعملية تُنجز مهمة واضحة: مولّد مقالات يعرف بنية المحتوى، محرر أكواد،
             مولدات صور وأسئلة، ومركز أدوات واحد يجمعها. كل أداة أراها مشكلة تجربة استخدام أولاً، وكود ثانياً.
           </p>
         </section>
 
-        <div class="stats-strip">
-          <div class="stat"><strong>6+</strong><span>سنوات في تطوير الويب</span></div>
-          <div class="stat"><strong>10+</strong><span>أدوات ومشاريع منشورة</span></div>
-          <div class="stat"><strong>RTL</strong><span>واجهات عربية أصيلة</span></div>
-        </div>
-
+        <!-- service -->
         <section class="service">
+
           <h3 class="h3 service-title">ما أقوم به</h3>
+
           <ul class="service-list">
+
             <li class="service-item">
-              <div class="service-icon-box"><ion-icon name="sparkles-outline" aria-hidden="true"></ion-icon></div>
+
+              <div class="service-icon-box">
+                <ion-icon name="color-palette-outline"></ion-icon>
+              </div>
+
+              <div class="service-content-box">
+                <h4 class="h4 service-item-title">تصميم الواجهات</h4>
+
+                <p class="service-item-text">
+                  واجهات عربية حديثة تُكتب من اليمين لليسار، بتجربة مستخدم مدروسة على الهاتف أولاً.
+                </p>
+              </div>
+
+            </li>
+
+            <li class="service-item">
+
+              <div class="service-icon-box">
+                <ion-icon name="code-slash-outline"></ion-icon>
+              </div>
+
+              <div class="service-content-box">
+                <h4 class="h4 service-item-title">تطوير الويب</h4>
+
+                <p class="service-item-text">
+                  تطوير مواقع وأدوات خفيفة بأداء عالٍ، مع كود نظيف وقابل للصيانة والتوسّع.
+                </p>
+              </div>
+
+            </li>
+
+            <li class="service-item">
+
+              <div class="service-icon-box">
+                <ion-icon name="apps-outline"></ion-icon>
+              </div>
+
               <div class="service-content-box">
                 <h4 class="h4 service-item-title">أدوات الذكاء الاصطناعي</h4>
-                <p class="service-item-text">ربط نماذج اللغة والصور بأدوات عملية، مع مسارات بديلة عند تعذّر أحد المزودين.</p>
+
+                <p class="service-item-text">
+                  ربط نماذج اللغة والصور بأدوات عملية، مع مسارات بديلة عند تعذّر أحد المزوّدين.
+                </p>
               </div>
+
             </li>
+
             <li class="service-item">
-              <div class="service-icon-box"><ion-icon name="code-slash-outline" aria-hidden="true"></ion-icon></div>
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">قوالب Blogger</h4>
-                <p class="service-item-text">قوالب عربية حديثة، خفيفة، متوافقة مع الوضعين الليلي والنهاري ومهيّأة لمحركات البحث.</p>
+
+              <div class="service-icon-box">
+                <ion-icon name="shield-checkmark-outline"></ion-icon>
               </div>
-            </li>
-            <li class="service-item">
-              <div class="service-icon-box"><ion-icon name="layers-outline" aria-hidden="true"></ion-icon></div>
+
               <div class="service-content-box">
-                <h4 class="h4 service-item-title">واجهات RTL</h4>
-                <p class="service-item-text">تصميم واجهات تُكتب من اليمين لليسار دون ترقيع لاحق، من الشبكة حتى الأيقونات.</p>
+                <h4 class="h4 service-item-title">الخادم والأمان</h4>
+
+                <p class="service-item-text">
+                  Cloudflare Workers وD1 وKV، حماية المفاتيح، وتقليل حجم التحميل لصفحات سريعة فعلاً.
+                </p>
               </div>
+
             </li>
-            <li class="service-item">
-              <div class="service-icon-box"><ion-icon name="shield-checkmark-outline" aria-hidden="true"></ion-icon></div>
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">الخادم والأداء</h4>
-                <p class="service-item-text">Cloudflare Workers وD1 وKV، حماية المفاتيح، وتقليل حجم التحميل لصفحات سريعة فعلاً.</p>
-              </div>
-            </li>
+
           </ul>
+
         </section>
 
-        <section class="principles">
-          <h3 class="h3">مبادئ أعمل بها</h3>
-          <ul class="principles-list">
-            <li class="principle-card">
-              <span class="principle-num">01</span>
-              <h4>البساطة قبل الإضافة</h4>
-              <p>كل زر يجب أن يبرّر وجوده. أحذف ما لا يخدم المهمة الأساسية بدلاً من إخفائه.</p>
-            </li>
-            <li class="principle-card">
-              <span class="principle-num">02</span>
-              <h4>الهاتف أولاً</h4>
-              <p>أختبر الواجهات على مقاسات صغيرة قبل الشاشات الواسعة، لأن معظم المستخدمين هناك.</p>
-            </li>
-            <li class="principle-card">
-              <span class="principle-num">03</span>
-              <h4>الشفافية في الحدود</h4>
-              <p>أوضّح ما تعمل به الأداة وما لا تعمله، بدلاً من وعود لا يتحققها الكود.</p>
-            </li>
-          </ul>
-        </section>
       </article>
 
-      <!-- ============ RESUME ============ -->
-      <article class="page" data-page="resume">
-        <header class="page-header">
+      <!-- #RESUME -->
+      <article class="resume" data-page="resume">
+
+        <header>
           <h2 class="h2 article-title">السيرة</h2>
-          <p class="page-subtitle">مسار عملي بين تطوير الواجهات، الأدوات، وتحسين الظهور في البحث.</p>
         </header>
 
         <section class="timeline">
+
           <div class="title-wrapper">
-            <div class="icon-box"><ion-icon name="briefcase-outline" aria-hidden="true"></ion-icon></div>
-            <h3 class="h3">الخبرة</h3>
+            <div class="icon-box">
+              <ion-icon name="book-outline"></ion-icon>
+            </div>
+
+            <h3 class="h3">التعلّم</h3>
           </div>
+
           <ol class="timeline-list">
+
             <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">المؤسس والمطور الرئيسي — ModWeeb</h4>
-              <span class="timeline-date">2021 — حتى الآن</span>
-              <p class="timeline-text">بناء المنصة وأدواتها من الصفر: مولد المقالات، محرر الأكواد، مركز الأدوات، وخدمات النشر والتحسين، مع إدارة البنية السحابية عبر Cloudflare.</p>
+
+              <h4 class="h4 timeline-item-title">تعلّم ذاتي مستمر</h4>
+
+              <span>2019 — حتى الآن</span>
+
+              <p class="timeline-text">
+                مسارات في تطوير الويب وتصميم التجربة وأمن التطبيقات، مدعومة بمشاريع حقيقية تُنشر وتُختبر
+                بدلاً من مشاريع تدريبية.
+              </p>
+
             </li>
+
             <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">مطور واجهات أمامية — أعمال حرة</h4>
-              <span class="timeline-date">2022 — 2024</span>
-              <p class="timeline-text">تطوير واجهات HTML وCSS وJavaScript وReact لعملاء عرب، مع تحويل تصاميم Figma إلى صفحات متجاوبة وسريعة.</p>
+
+              <h4 class="h4 timeline-item-title">مشاريع مفتوحة المصدر</h4>
+
+              <span>2023 — حتى الآن</span>
+
+              <p class="timeline-text">
+                نشر أدوات وأكواد على GitHub، ومراجعة تجارب قوالب وواجهات عربية للاستفادة من أنماطها في أعمالي.
+              </p>
+
             </li>
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">مختص تحسين محركات البحث</h4>
-              <span class="timeline-date">2021 — 2022</span>
-              <p class="timeline-text">تحسين بنية المحتوى والبيانات المنظمة وسرعة التحميل لمدونات Blogger، وضبط الفهرسة عبر Google Search Console.</p>
-            </li>
+
           </ol>
+
         </section>
 
         <section class="timeline">
+
           <div class="title-wrapper">
-            <div class="icon-box"><ion-icon name="book-outline" aria-hidden="true"></ion-icon></div>
-            <h3 class="h3">التعلّم</h3>
+            <div class="icon-box">
+              <ion-icon name="book-outline"></ion-icon>
+            </div>
+
+            <h3 class="h3">الخبرة</h3>
           </div>
+
           <ol class="timeline-list">
+
             <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">تعلّم ذاتي مستمر</h4>
-              <span class="timeline-date">2019 — حتى الآن</span>
-              <p class="timeline-text">مسارات في تطوير الويب وتصميم التجربة وأمن التطبيقات، مدعومة بمشاريع حقيقية تُنشر وتُختبر بدلاً من مشاريع تدريبية.</p>
+
+              <h4 class="h4 timeline-item-title">المؤسس والمطور الرئيسي — ModWeeb</h4>
+
+              <span>2021 — حتى الآن</span>
+
+              <p class="timeline-text">
+                بناء المنصة وأدواتها من الصفر: مولّد المقالات، محرر الأكواد، مركز الأدوات، وخدمات النشر
+                والتحسين، مع إدارة البنية السحابية عبر Cloudflare.
+              </p>
+
             </li>
+
             <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">مشاريع مفتوحة المصدر</h4>
-              <span class="timeline-date">2023 — حتى الآن</span>
-              <p class="timeline-text">نشر أدوات وأكواد على GitHub، ومراجعة تجارب قوالب وواجهات عربية للاستفادة من أنماطها في أعمالي.</p>
+
+              <h4 class="h4 timeline-item-title">مطور واجهات أمامية — أعمال حرة</h4>
+
+              <span>2022 — 2024</span>
+
+              <p class="timeline-text">
+                تطوير واجهات HTML وCSS وJavaScript وReact لعملاء عرب، مع تحويل تصاميم Figma إلى صفحات
+                متجاوبة وسريعة.
+              </p>
+
             </li>
+
+            <li class="timeline-item">
+
+              <h4 class="h4 timeline-item-title">مختص تحسين محركات البحث</h4>
+
+              <span>2021 — 2022</span>
+
+              <p class="timeline-text">
+                تحسين بنية المحتوى والبيانات المنظمة وسرعة التحميل لمدونات Blogger، وضبط الفهرسة عبر
+                Google Search Console.
+              </p>
+
+            </li>
+
           </ol>
+
         </section>
 
         <section class="skill">
-          <h3 class="h3 skills-title">المهارات</h3>
-          <ul class="skills-list">
-            <li class="skills-item"><div class="title-wrapper"><h5 class="h5">HTML / CSS</h5><data value="95">95%</data></div><div class="skill-progress-bg"><div class="skill-progress-fill" style="width: 95%;"></div></div></li>
-            <li class="skills-item"><div class="title-wrapper"><h5 class="h5">JavaScript / TypeScript</h5><data value="88">88%</data></div><div class="skill-progress-bg"><div class="skill-progress-fill" style="width: 88%;"></div></div></li>
-            <li class="skills-item"><div class="title-wrapper"><h5 class="h5">Vue / Nuxt</h5><data value="80">80%</data></div><div class="skill-progress-bg"><div class="skill-progress-fill" style="width: 80%;"></div></div></li>
-            <li class="skills-item"><div class="title-wrapper"><h5 class="h5">قوالب Blogger</h5><data value="92">92%</data></div><div class="skill-progress-bg"><div class="skill-progress-fill" style="width: 92%;"></div></div></li>
-            <li class="skills-item"><div class="title-wrapper"><h5 class="h5">Cloudflare Workers / D1 / KV</h5><data value="75">75%</data></div><div class="skill-progress-bg"><div class="skill-progress-fill" style="width: 75%;"></div></div></li>
-            <li class="skills-item"><div class="title-wrapper"><h5 class="h5">واجهات الذكاء الاصطناعي</h5><data value="85">85%</data></div><div class="skill-progress-bg"><div class="skill-progress-fill" style="width: 85%;"></div></div></li>
-            <li class="skills-item"><div class="title-wrapper"><h5 class="h5">SEO والبيانات المنظمة</h5><data value="88">88%</data></div><div class="skill-progress-bg"><div class="skill-progress-fill" style="width: 88%;"></div></div></li>
-            <li class="skills-item"><div class="title-wrapper"><h5 class="h5">تصميم التجربة UI/UX</h5><data value="82">82%</data></div><div class="skill-progress-bg"><div class="skill-progress-fill" style="width: 82%;"></div></div></li>
+
+          <h3 class="h3 skills-title">مهاراتي</h3>
+
+          <ul class="skills-list content-card">
+
+            <li class="skills-item">
+
+              <div class="title-wrapper">
+                <h5 class="h5">HTML / CSS</h5>
+                <data value="95">95%</data>
+              </div>
+
+              <div class="skill-progress-bg">
+                <div class="skill-progress-fill" style="width: 95%;"></div>
+              </div>
+
+            </li>
+
+            <li class="skills-item">
+
+              <div class="title-wrapper">
+                <h5 class="h5">JavaScript / TypeScript</h5>
+                <data value="88">88%</data>
+              </div>
+
+              <div class="skill-progress-bg">
+                <div class="skill-progress-fill" style="width: 88%;"></div>
+              </div>
+
+            </li>
+
+            <li class="skills-item">
+
+              <div class="title-wrapper">
+                <h5 class="h5">Vue / Nuxt</h5>
+                <data value="80">80%</data>
+              </div>
+
+              <div class="skill-progress-bg">
+                <div class="skill-progress-fill" style="width: 80%;"></div>
+              </div>
+
+            </li>
+
+            <li class="skills-item">
+
+              <div class="title-wrapper">
+                <h5 class="h5">قوالب Blogger</h5>
+                <data value="92">92%</data>
+              </div>
+
+              <div class="skill-progress-bg">
+                <div class="skill-progress-fill" style="width: 92%;"></div>
+              </div>
+
+            </li>
+
+            <li class="skills-item">
+
+              <div class="title-wrapper">
+                <h5 class="h5">Cloudflare Workers</h5>
+                <data value="75">75%</data>
+              </div>
+
+              <div class="skill-progress-bg">
+                <div class="skill-progress-fill" style="width: 75%;"></div>
+              </div>
+
+            </li>
+
+            <li class="skills-item">
+
+              <div class="title-wrapper">
+                <h5 class="h5">واجهات الذكاء الاصطناعي</h5>
+                <data value="85">85%</data>
+              </div>
+
+              <div class="skill-progress-bg">
+                <div class="skill-progress-fill" style="width: 85%;"></div>
+              </div>
+
+            </li>
+
           </ul>
 
-          <ul class="tool-chips" aria-label="أدوات العمل">
-            <li>Git</li><li>Vite</li><li>Cloudflare</li><li>Supabase</li><li>Figma</li><li>Vitest</li><li>GitHub Actions</li>
-          </ul>
         </section>
+
       </article>
 
-      <!-- ============ PORTFOLIO ============ -->
-      <article class="page" data-page="portfolio">
-        <header class="page-header">
+      <!-- #PORTFOLIO -->
+      <article class="portfolio" data-page="portfolio">
+
+        <header>
           <h2 class="h2 article-title">الأعمال</h2>
-          <p class="page-subtitle">أدوات أنشأتها ونشرتها فعلياً — لا نماذج تصميم.</p>
         </header>
 
-        <ul class="filter-list" data-filter-list>
-          <li><button type="button" class="filter-btn active" data-filter="all">الكل</button></li>
-          <li><button type="button" class="filter-btn" data-filter="ai">ذكاء اصطناعي</button></li>
-          <li><button type="button" class="filter-btn" data-filter="tools">أدوات ويب</button></li>
-          <li><button type="button" class="filter-btn" data-filter="themes">قوالب</button></li>
-        </ul>
+        <section class="projects">
 
-        <ul class="project-list">
-          <li class="project-item" data-category="ai">
-            <a href="https://zerootem.github.io/article-generator-tool/" target="_blank" rel="noopener" class="project-link">
-              <figure class="project-img">
-                <img src="./assets/images/projects/article-generator.svg" alt="واجهة مولّد المقالات الذكي" loading="lazy" width="600" height="375">
-                <span class="project-overlay"><ion-icon name="open-outline" aria-hidden="true"></ion-icon></span>
-              </figure>
-              <div class="project-body">
-                <div class="project-meta"><span>ذكاء اصطناعي</span><time datetime="2026">2026</time></div>
+          <ul class="filter-list">
+
+            <li class="filter-item">
+              <button class="active" data-filter-btn>الكل</button>
+            </li>
+
+            <li class="filter-item">
+              <button data-filter-btn>ذكاء اصطناعي</button>
+            </li>
+
+            <li class="filter-item">
+              <button data-filter-btn>أدوات ويب</button>
+            </li>
+
+            <li class="filter-item">
+              <button data-filter-btn>قوالب</button>
+            </li>
+
+          </ul>
+
+          <div class="filter-select-box">
+
+            <button class="filter-select" data-select>
+
+              <div class="select-value" data-selecct-value>اختر التصنيف</div>
+
+              <div class="select-icon">
+                <ion-icon name="chevron-down"></ion-icon>
+              </div>
+
+            </button>
+
+            <ul class="select-list">
+
+              <li class="select-item">
+                <button data-select-item>الكل</button>
+              </li>
+
+              <li class="select-item">
+                <button data-select-item>ذكاء اصطناعي</button>
+              </li>
+
+              <li class="select-item">
+                <button data-select-item>أدوات ويب</button>
+              </li>
+
+              <li class="select-item">
+                <button data-select-item>قوالب</button>
+              </li>
+
+            </ul>
+
+          </div>
+
+          <ul class="project-list">
+
+            <li class="project-item  active" data-filter-item data-category="ذكاء اصطناعي">
+              <a href="https://zerootem.github.io/article-generator-tool/" target="_blank" rel="noopener">
+
+                <figure class="project-img">
+                  <div class="project-item-icon-box">
+                    <ion-icon name="eye-outline"></ion-icon>
+                  </div>
+
+                  <img src="./assets/images/projects/article-generator.svg" alt="مولّد المقالات الذكي" loading="lazy">
+                </figure>
+
                 <h3 class="project-title">مولّد المقالات الذكي</h3>
-                <p class="project-text">توليد مقالات عربية بهيكل إلزامي (FAQ، اقتباسات، خطوات، أكورديون)، مع مسارات متعددة للنماذج ونشر مباشر إلى Blogger.</p>
-                <ul class="project-tags"><li>TypeScript</li><li>Cloudflare Workers</li><li>SEO</li></ul>
-              </div>
-            </a>
-          </li>
 
-          <li class="project-item" data-category="tools">
-            <a href="https://github.com/zerootem/modapp" target="_blank" rel="noopener" class="project-link">
-              <figure class="project-img">
-                <img src="./assets/images/projects/tools-hub.svg" alt="مركز أدوات مود ويب" loading="lazy" width="600" height="375">
-                <span class="project-overlay"><ion-icon name="open-outline" aria-hidden="true"></ion-icon></span>
-              </figure>
-              <div class="project-body">
-                <div class="project-meta"><span>أدوات ويب</span><time datetime="2025">2025</time></div>
-                <h3 class="project-title">مركز أدوات مود ويب</h3>
-                <p class="project-text">واجهة موحّدة تجمع أدوات المدونات والويب في مكان واحد، مع تشغيل كل أداة داخل إطار معزول ونمط موحّد للوضعين.</p>
-                <ul class="project-tags"><li>JavaScript</li><li>PWA</li><li>Design System</li></ul>
-              </div>
-            </a>
-          </li>
+                <p class="project-category">ذكاء اصطناعي</p>
 
-          <li class="project-item" data-category="ai">
-            <a href="https://github.com/zerootem/modapp" target="_blank" rel="noopener" class="project-link">
-              <figure class="project-img">
-                <img src="./assets/images/projects/image-generator.svg" alt="مولّد الصور بالذكاء الاصطناعي" loading="lazy" width="600" height="375">
-                <span class="project-overlay"><ion-icon name="open-outline" aria-hidden="true"></ion-icon></span>
-              </figure>
-              <div class="project-body">
-                <div class="project-meta"><span>ذكاء اصطناعي</span><time datetime="2025">2025</time></div>
+              </a>
+            </li>
+
+            <li class="project-item  active" data-filter-item data-category="ذكاء اصطناعي">
+              <a href="https://github.com/zerootem/modapp" target="_blank" rel="noopener">
+
+                <figure class="project-img">
+                  <div class="project-item-icon-box">
+                    <ion-icon name="eye-outline"></ion-icon>
+                  </div>
+
+                  <img src="./assets/images/projects/image-generator.svg" alt="مولّد الصور AI" loading="lazy">
+                </figure>
+
                 <h3 class="project-title">مولّد الصور AI</h3>
-                <p class="project-text">تحويل الوصف النصي إلى صور داخل المتصفح عبر Pollinations.ai دون مفتاح، مع مساعد تصميم يقترح الوصف والأنماط.</p>
-                <ul class="project-tags"><li>Pollinations</li><li>Prompt Design</li></ul>
-              </div>
-            </a>
-          </li>
 
-          <li class="project-item" data-category="themes">
-            <a href="https://modweeb.com" target="_blank" rel="noopener" class="project-link">
-              <figure class="project-img">
-                <img src="./assets/images/projects/blogger-theme.svg" alt="قالب ModWeeb لبلوجر" loading="lazy" width="600" height="375">
-                <span class="project-overlay"><ion-icon name="open-outline" aria-hidden="true"></ion-icon></span>
-              </figure>
-              <div class="project-body">
-                <div class="project-meta"><span>قوالب</span><time datetime="2025">2025</time></div>
-                <h3 class="project-title">قالب ModWeeb لبلوجر</h3>
-                <p class="project-text">قالب عربي حديث ببطاقات زجاجية وألوان سمات متزامنة، وشريط تنقل مصغّر يعمل على الهاتف دون كسر التخطيط.</p>
-                <ul class="project-tags"><li>Blogger XML</li><li>CSS Variables</li><li>RTL</li></ul>
-              </div>
-            </a>
-          </li>
+                <p class="project-category">ذكاء اصطناعي</p>
 
-          <li class="project-item" data-category="tools">
-            <a href="https://modweeb.com" target="_blank" rel="noopener" class="project-link">
-              <figure class="project-img">
-                <img src="./assets/images/projects/quiz-robot.svg" alt="مولّد الأسئلة وملف الروبوت" loading="lazy" width="600" height="375">
-                <span class="project-overlay"><ion-icon name="open-outline" aria-hidden="true"></ion-icon></span>
-              </figure>
-              <div class="project-body">
-                <div class="project-meta"><span>أدوات ويب</span><time datetime="2025">2025</time></div>
-                <h3 class="project-title">مولّد الأسئلة وملف الروبوت</h3>
-                <p class="project-text">توليد أسئلة بأنماط متعددة وملفات robots.txt وسايت ماب لمدونات Blogger وووردبريس بأقسام واضحة وخيارات كاملة.</p>
-                <ul class="project-tags"><li>SEO</li><li>robots.txt</li><li>Sitemap</li></ul>
-              </div>
-            </a>
-          </li>
+              </a>
+            </li>
 
-          <li class="project-item" data-category="ai">
-            <a href="https://zerootem.github.io/article-generator-tool/" target="_blank" rel="noopener" class="project-link">
-              <figure class="project-img">
-                <img src="./assets/images/projects/ai-assistant.svg" alt="المساعد ومخطط المقال" loading="lazy" width="600" height="375">
-                <span class="project-overlay"><ion-icon name="open-outline" aria-hidden="true"></ion-icon></span>
-              </figure>
-              <div class="project-body">
-                <div class="project-meta"><span>ذكاء اصطناعي</span><time datetime="2026">2026</time></div>
+            <li class="project-item  active" data-filter-item data-category="ذكاء اصطناعي">
+              <a href="https://zerootem.github.io/article-generator-tool/" target="_blank" rel="noopener">
+
+                <figure class="project-img">
+                  <div class="project-item-icon-box">
+                    <ion-icon name="eye-outline"></ion-icon>
+                  </div>
+
+                  <img src="./assets/images/projects/ai-assistant.svg" alt="المساعد ومخطط المقال" loading="lazy">
+                </figure>
+
                 <h3 class="project-title">المساعد ومخطط المقال</h3>
-                <p class="project-text">محادثة مع الوكيل لتعديل المقال مباشرة، ومخطط بصري يبني بنية الأقسام مع فحص ذكي قبل النشر.</p>
-                <ul class="project-tags"><li>Agent</li><li>Editor</li><li>UX</li></ul>
-              </div>
-            </a>
-          </li>
-        </ul>
+
+                <p class="project-category">ذكاء اصطناعي</p>
+
+              </a>
+            </li>
+
+            <li class="project-item  active" data-filter-item data-category="أدوات ويب">
+              <a href="https://github.com/zerootem/modapp" target="_blank" rel="noopener">
+
+                <figure class="project-img">
+                  <div class="project-item-icon-box">
+                    <ion-icon name="eye-outline"></ion-icon>
+                  </div>
+
+                  <img src="./assets/images/projects/tools-hub.svg" alt="مركز أدوات مود ويب" loading="lazy">
+                </figure>
+
+                <h3 class="project-title">مركز أدوات مود ويب</h3>
+
+                <p class="project-category">أدوات ويب</p>
+
+              </a>
+            </li>
+
+            <li class="project-item  active" data-filter-item data-category="أدوات ويب">
+              <a href="https://modweeb.com" target="_blank" rel="noopener">
+
+                <figure class="project-img">
+                  <div class="project-item-icon-box">
+                    <ion-icon name="eye-outline"></ion-icon>
+                  </div>
+
+                  <img src="./assets/images/projects/quiz-robot.svg" alt="مولّد الأسئلة وملف الروبوت" loading="lazy">
+                </figure>
+
+                <h3 class="project-title">مولّد الأسئلة وملف الروبوت</h3>
+
+                <p class="project-category">أدوات ويب</p>
+
+              </a>
+            </li>
+
+            <li class="project-item  active" data-filter-item data-category="قوالب">
+              <a href="https://modweeb.com" target="_blank" rel="noopener">
+
+                <figure class="project-img">
+                  <div class="project-item-icon-box">
+                    <ion-icon name="eye-outline"></ion-icon>
+                  </div>
+
+                  <img src="./assets/images/projects/blogger-theme.svg" alt="قالب ModWeeb لبلوجر" loading="lazy">
+                </figure>
+
+                <h3 class="project-title">قالب ModWeeb لبلوجر</h3>
+
+                <p class="project-category">قوالب</p>
+
+              </a>
+            </li>
+
+          </ul>
+
+        </section>
+
       </article>
 
-      <!-- ============ BLOG ============ -->
-      <article class="page" data-page="blog">
-        <header class="page-header">
+      <!-- #BLOG -->
+      <article class="blog" data-page="blog">
+
+        <header>
           <h2 class="h2 article-title">المقالات</h2>
-          <p class="page-subtitle">ملاحظات تقنية من مشاريع حقيقية، لا محتوى تجريبي.</p>
         </header>
 
-        <ul class="blog-posts-list">
-          <li class="blog-post-item">
-            <a href="./articles/ai-tool-cloudflare-workers.html">
-              <figure class="blog-banner-box"><img src="./assets/images/blog/ai-tool-workers.svg" alt="أداة ذكاء اصطناعي آمنة على GitHub Pages" loading="lazy" width="600" height="375"></figure>
-              <div class="blog-content">
-                <div class="blog-meta"><span>Cloudflare</span><time datetime="2026-11-18">18 نوفمبر 2026</time></div>
-                <h3 class="blog-item-title">كيف تبني أداة ذكاء اصطناعي آمنة على GitHub Pages</h3>
-                <p class="blog-text">المتصفح لا يحفظ السر. فصل الواجهة عن الخادم عبر Worker وAccess وKV هو الفرق بين أداة قابلة للنشر وأخرى تُسرَّب مفاتيحها في أول يوم.</p>
-              </div>
-            </a>
-          </li>
+        <section class="blog-posts">
 
-          <li class="blog-post-item">
-            <a href="./articles/bottom-sheets-mobile.html">
-              <figure class="blog-banner-box"><img src="./assets/images/blog/bottom-sheet.svg" alt="نوافذ سفلية أفضل على الهاتف" loading="lazy" width="600" height="375"></figure>
-              <div class="blog-content">
-                <div class="blog-meta"><span>تجربة المستخدم</span><time datetime="2026-10-30">30 أكتوبر 2026</time></div>
-                <h3 class="blog-item-title">نوافذ سفلية أفضل على الهاتف: ما تعلمته من قياس الأبعاد</h3>
-                <p class="blog-text">شريط تبويبات يظهر نصفه، وأزرار دائرية تتكدّس، ومؤشر تحميل ينزلق خارج زرّه. كلها أخطاء تُحل بالقياس لا بالتخمين.</p>
-              </div>
-            </a>
-          </li>
+          <ul class="blog-posts-list">
 
-          <li class="blog-post-item">
-            <a href="./articles/blogger-rtl-template.html">
-              <figure class="blog-banner-box"><img src="./assets/images/blog/blogger-rtl.svg" alt="قالب بلوجر عربي حديث" loading="lazy" width="600" height="375"></figure>
-              <div class="blog-content">
-                <div class="blog-meta"><span>Blogger</span><time datetime="2026-10-04">4 أكتوبر 2026</time></div>
-                <h3 class="blog-item-title">قالب بلوجر عربي حديث: من الخصائص المنطقية إلى الوضع الليلي</h3>
-                <p class="blog-text">لماذا يفشل دعم RTL عندما يُضاف لاحقاً، وكيف تبني هيكلاً يعمل بالاتجاهين من أول سطر CSS.</p>
-              </div>
-            </a>
-          </li>
+            <li class="blog-post-item">
+              <a href="./articles/ai-tool-cloudflare-workers.html">
 
-          <li class="blog-post-item">
-            <a href="./articles/api-keys-browser.html">
-              <figure class="blog-banner-box"><img src="./assets/images/blog/api-keys.svg" alt="حماية مفاتيح API في المتصفح" loading="lazy" width="600" height="375"></figure>
-              <div class="blog-content">
-                <div class="blog-meta"><span>الأمان</span><time datetime="2026-09-12">12 سبتمبر 2026</time></div>
-                <h3 class="blog-item-title">حماية مفاتيح API في أدوات المتصفح: ما يفعله التشفير وما لا يفعله</h3>
-                <p class="blog-text">تشفير المفتاح محلياً يرفع الكلفة على من يفتح أدوات المطوّر، لكنه لا يحمي من سكربت يعمل في صفحتك. هذا ما يجب قوله للمستخدم.</p>
-              </div>
-            </a>
-          </li>
+                <figure class="blog-banner-box">
+                  <img src="./assets/images/blog/ai-tool-workers.svg" alt="أداة ذكاء اصطناعي آمنة على GitHub Pages" loading="lazy">
+                </figure>
 
-          <li class="blog-post-item">
-            <a href="./articles/modweeb-code-editor.html">
-              <figure class="blog-banner-box"><img src="./assets/images/blog/code-editor.png" alt="محرر أكواد متكامل من ModWeeb" loading="lazy" width="600" height="375"></figure>
-              <div class="blog-content">
-                <div class="blog-meta"><span>أدوات</span><time datetime="2026-08-24">24 أغسطس 2026</time></div>
-                <h3 class="blog-item-title">أداة محرر أكواد متكاملة من ModWeeb</h3>
-                <p class="blog-text">بيئة تطوير خفيفة داخل المتصفح لمطوري Blogger: تمييز لغوي، إكمال تلقائي، معاينة فورية، وحفظ محلي للمشاريع.</p>
-              </div>
-            </a>
-          </li>
+                <div class="blog-content">
 
-          <li class="blog-post-item">
-            <a href="./articles/blogger-auth-system.html">
-              <figure class="blog-banner-box"><img src="./assets/images/blog/blogger-auth.png" alt="نظام مصادقة متكامل لمدونات بلوجر" loading="lazy" width="600" height="375"></figure>
-              <div class="blog-content">
-                <div class="blog-meta"><span>مشاريع</span><time datetime="2026-08-25">25 أغسطس 2026</time></div>
-                <h3 class="blog-item-title">نظام مصادقة متكامل لمدونات بلوجر</h3>
-                <p class="blog-text">تسجيل دخول Google، ملفات أعضاء، إحصائيات زيارات، وتنبيهات — طبقة مجتمع كاملة تُحمَّل داخل قالب Blogger.</p>
-              </div>
-            </a>
-          </li>
-        </ul>
+                  <div class="blog-meta">
+                    <p class="blog-category">Cloudflare</p>
+
+                    <span class="dot"></span>
+
+                    <time datetime="2026-11-18">18 نوفمبر 2026</time>
+                  </div>
+
+                  <h3 class="h3 blog-item-title">أداة ذكاء اصطناعي آمنة على GitHub Pages</h3>
+
+                  <p class="blog-text">
+                    فصل الواجهة الساكنة عن الخادم لحماية مفاتيح النماذج عبر Worker وAccess.
+                  </p>
+
+                </div>
+
+              </a>
+            </li>
+
+            <li class="blog-post-item">
+              <a href="./articles/bottom-sheets-mobile.html">
+
+                <figure class="blog-banner-box">
+                  <img src="./assets/images/blog/bottom-sheet.svg" alt="نوافذ سفلية أفضل على الهاتف" loading="lazy">
+                </figure>
+
+                <div class="blog-content">
+
+                  <div class="blog-meta">
+                    <p class="blog-category">تجربة المستخدم</p>
+
+                    <span class="dot"></span>
+
+                    <time datetime="2026-10-30">30 أكتوبر 2026</time>
+                  </div>
+
+                  <h3 class="h3 blog-item-title">نوافذ سفلية أفضل على الهاتف</h3>
+
+                  <p class="blog-text">
+                    لماذا يختفي نصف شريط التبويبات، وكيف تُضبط الأزرار بالقياس.
+                  </p>
+
+                </div>
+
+              </a>
+            </li>
+
+            <li class="blog-post-item">
+              <a href="./articles/blogger-rtl-template.html">
+
+                <figure class="blog-banner-box">
+                  <img src="./assets/images/blog/blogger-rtl.svg" alt="قالب بلوجر عربي حديث" loading="lazy">
+                </figure>
+
+                <div class="blog-content">
+
+                  <div class="blog-meta">
+                    <p class="blog-category">Blogger</p>
+
+                    <span class="dot"></span>
+
+                    <time datetime="2026-10-04">4 أكتوبر 2026</time>
+                  </div>
+
+                  <h3 class="h3 blog-item-title">قالب بلوجر عربي حديث</h3>
+
+                  <p class="blog-text">
+                    من الخصائص المنطقية إلى الوضع الليلي دون ترقيع لاحق.
+                  </p>
+
+                </div>
+
+              </a>
+            </li>
+
+            <li class="blog-post-item">
+              <a href="./articles/api-keys-browser.html">
+
+                <figure class="blog-banner-box">
+                  <img src="./assets/images/blog/api-keys.svg" alt="حماية مفاتيح API في المتصفح" loading="lazy">
+                </figure>
+
+                <div class="blog-content">
+
+                  <div class="blog-meta">
+                    <p class="blog-category">الأمان</p>
+
+                    <span class="dot"></span>
+
+                    <time datetime="2026-09-12">12 سبتمبر 2026</time>
+                  </div>
+
+                  <h3 class="h3 blog-item-title">حماية مفاتيح API في المتصفح</h3>
+
+                  <p class="blog-text">
+                    ما يفعله التشفير المحلي وما لا يفعله، ولماذا يبقى السر على الخادم.
+                  </p>
+
+                </div>
+
+              </a>
+            </li>
+
+            <li class="blog-post-item">
+              <a href="./articles/modweeb-code-editor.html">
+
+                <figure class="blog-banner-box">
+                  <img src="./assets/images/blog/code-editor.png" alt="أداة محرر أكواد متكاملة من ModWeeb" loading="lazy">
+                </figure>
+
+                <div class="blog-content">
+
+                  <div class="blog-meta">
+                    <p class="blog-category">أدوات</p>
+
+                    <span class="dot"></span>
+
+                    <time datetime="2026-08-24">24 أغسطس 2026</time>
+                  </div>
+
+                  <h3 class="h3 blog-item-title">أداة محرر أكواد متكاملة من ModWeeb</h3>
+
+                  <p class="blog-text">
+                    بيئة تطوير خفيفة داخل المتصفح: تمييز لغوي ومعاينة فورية.
+                  </p>
+
+                </div>
+
+              </a>
+            </li>
+
+            <li class="blog-post-item">
+              <a href="./articles/blogger-auth-system.html">
+
+                <figure class="blog-banner-box">
+                  <img src="./assets/images/blog/blogger-auth.png" alt="نظام مصادقة متكامل لمدونات بلوجر" loading="lazy">
+                </figure>
+
+                <div class="blog-content">
+
+                  <div class="blog-meta">
+                    <p class="blog-category">مشاريع</p>
+
+                    <span class="dot"></span>
+
+                    <time datetime="2026-08-25">25 أغسطس 2026</time>
+                  </div>
+
+                  <h3 class="h3 blog-item-title">نظام مصادقة متكامل لمدونات بلوجر</h3>
+
+                  <p class="blog-text">
+                    تسجيل دخول Google وملفات أعضاء وإحصائيات داخل قالب Blogger.
+                  </p>
+
+                </div>
+
+              </a>
+            </li>
+
+          </ul>
+
+        </section>
+
       </article>
 
-      <!-- ============ CONTACT ============ -->
-      <article class="page" data-page="contact">
-        <header class="page-header">
+      <!-- #CONTACT -->
+      <article class="contact" data-page="contact">
+
+        <header>
           <h2 class="h2 article-title">تواصل</h2>
-          <p class="page-subtitle">أقرأ كل رسالة، وأرد عادة خلال يوم عمل واحد.</p>
         </header>
 
-        <div class="availability"><span class="status-dot"></span> متاح لمشاريع مختارة — تطوير أدوات وقوالب</div>
-
-        <div class="contact-grid">
-          <a class="contact-card" href="mailto:modweeb3@gmail.com">
-            <ion-icon name="mail-outline" aria-hidden="true"></ion-icon>
-            <div><strong>البريد الإلكتروني</strong><span dir="ltr">modweeb3@gmail.com</span></div>
-            <button type="button" class="copy-btn" data-copy="modweeb3@gmail.com" aria-label="نسخ البريد">نسخ</button>
-          </a>
-          <a class="contact-card" href="https://github.com/zerootem" target="_blank" rel="noopener">
-            <ion-icon name="logo-github" aria-hidden="true"></ion-icon>
-            <div><strong>GitHub</strong><span dir="ltr">@zerootem</span></div>
-            <ion-icon name="arrow-back-outline" class="contact-arrow" aria-hidden="true"></ion-icon>
-          </a>
-          <a class="contact-card" href="https://wa.me/967779244322" target="_blank" rel="noopener">
-            <ion-icon name="logo-whatsapp" aria-hidden="true"></ion-icon>
-            <div><strong>واتساب</strong><span dir="ltr">+967 779 244 322</span></div>
-            <ion-icon name="arrow-back-outline" class="contact-arrow" aria-hidden="true"></ion-icon>
-          </a>
-        </div>
+        <section class="mapbox" data-mapbox>
+          <figure>
+            <iframe
+              src="https://maps.google.com/maps?q=Yemen&t=&z=5&ie=UTF8&iwloc=&output=embed"
+              width="400" height="300" loading="lazy" title="خريطة اليمن"></iframe>
+          </figure>
+        </section>
 
         <section class="contact-form">
-          <h3 class="h3 form-title">أرسل رسالة</h3>
-          <form action="#" class="form" data-form novalidate>
+
+          <h3 class="h3 form-title">نموذج التواصل</h3>
+
+          <form action="#" class="form" data-form>
+
             <div class="input-wrapper">
               <input type="text" name="fullname" class="form-input" placeholder="الاسم الكامل" required data-form-input>
+
               <input type="email" name="email" class="form-input" placeholder="البريد الإلكتروني" required data-form-input>
             </div>
-            <div class="input-wrapper">
-              <input type="text" name="subject" class="form-input" placeholder="موضوع الرسالة" required data-form-input>
-              <select name="type" class="form-input" data-form-input>
-                <option value="أداة ويب">أداة ويب</option>
-                <option value="قالب بلوجر">قالب بلوجر</option>
-                <option value="تعاون">تعاون</option>
-                <option value="أخرى">أخرى</option>
-              </select>
-            </div>
-            <textarea name="message" class="form-input" placeholder="اكتب رسالتك..." required data-form-input></textarea>
+
+            <textarea name="message" class="form-input" placeholder="رسالتك" required data-form-input></textarea>
+
             <button class="form-btn" type="submit" disabled data-form-btn>
               <ion-icon name="paper-plane"></ion-icon>
-              <span>إرسال عبر البريد</span>
+              <span>إرسال الرسالة</span>
             </button>
-            <p class="form-hint">يفتح النموذج تطبيق البريد على جهازك برسالة جاهزة — لا تُرسَل بياناتك إلى أي خادم وسيط.</p>
+
           </form>
+
         </section>
+
       </article>
 
-      <footer class="site-footer">
-        <div class="footer-brand">
-          <img src="./favicon.svg" alt="" width="26" height="26" aria-hidden="true">
-          <span>محمد الذاهبي</span>
-        </div>
-        <p>© <span data-year>2026</span> جميع الحقوق محفوظة — صُنع بـ ModWeeb.</p>
-        <p class="footer-credit">مستوحى من قالب <a href="https://github.com/codewithsadee/vcard-personal-portfolio" target="_blank" rel="noopener">vCard</a> (MIT) بواسطة codewithsadee.</p>
-      </footer>
     </div>
-  </div>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </main>
 
-  <script type="module" src="https://unpkg.com/ionicons@7.4.0/dist/ionicons/ionicons.esm.js"></script>
-  <script nomodule src="https://unpkg.com/ionicons@7.4.0/dist/ionicons/ionicons.js"></script>
   <script src="./assets/js/script.js"></script>
+
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
 </body>
+
 </html>

@@ -1,161 +1,122 @@
 'use strict';
 
-/* ============================================================
-   Theme (persisted; respects system preference on first visit)
-   ============================================================ */
-const root = document.documentElement;
+/* vCard behaviour, adapted for Arabic content (no visual changes). */
 
-const applyTheme = (theme) => {
-  root.setAttribute('data-theme', theme);
-  try { localStorage.setItem('theme', theme); } catch (_) { /* storage blocked */ }
-  const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', theme === 'light' ? '#f4f4f7' : '#0a0a0e');
-};
+const elementToggleFunc = function (elem) { elem.classList.toggle('active'); };
 
-document.getElementById('themeToggle')?.addEventListener('click', () => {
-  applyTheme(root.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
-});
-
-/* ============================================================
-   Sidebar (mobile contact drawer)
-   ============================================================ */
+/* sidebar */
 const sidebar = document.querySelector('[data-sidebar]');
 const sidebarBtn = document.querySelector('[data-sidebar-btn]');
-
-sidebarBtn?.addEventListener('click', () => {
-  const open = sidebar.classList.toggle('active');
-  sidebarBtn.setAttribute('aria-expanded', String(open));
-});
-
-/* ============================================================
-   Page navigation
-   ============================================================ */
-const navLinks = [...document.querySelectorAll('[data-nav-link]')];
-const pages = [...document.querySelectorAll('[data-page]')];
-const pageNames = pages.map((page) => page.dataset.page);
-const defaultTitle = document.title;
-
-const showPage = (name, { updateHash = true } = {}) => {
-  if (!pageNames.includes(name)) return;
-  pages.forEach((page) => page.classList.toggle('active', page.dataset.page === name));
-  navLinks.forEach((link) => {
-    const active = link.dataset.target === name;
-    link.classList.toggle('active', active);
-    link.setAttribute('aria-current', active ? 'page' : 'false');
+if (sidebar && sidebarBtn) {
+  sidebarBtn.addEventListener('click', function () {
+    elementToggleFunc(sidebar);
+    sidebarBtn.setAttribute('aria-expanded', String(sidebar.classList.contains('active')));
   });
-  if (updateHash && window.location.hash.slice(1) !== name) {
-    history.replaceState(null, '', `#${name}`);
-  }
-  const label = navLinks.find((link) => link.dataset.target === name)?.textContent?.trim();
-  document.title = name === 'about' || !label ? defaultTitle : `${label} — محمد الذاهبي`;
-  if (window.scrollY > 120) window.scrollTo({ top: 0, behavior: 'smooth' });
-};
+}
 
-navLinks.forEach((link) => {
-  link.addEventListener('click', () => showPage(link.dataset.target));
-});
+/* portfolio filter (mobile select) */
+const select = document.querySelector('[data-select]');
+const selectItems = document.querySelectorAll('[data-select-item]');
+const selectValue = document.querySelector('[data-selecct-value]');
+const filterBtn = document.querySelectorAll('[data-filter-btn]');
+const filterItems = document.querySelectorAll('[data-filter-item]');
 
-window.addEventListener('hashchange', () => showPage(window.location.hash.slice(1), { updateHash: false }));
-
-/* ============================================================
-   Portfolio filters
-   ============================================================ */
-const filterButtons = [...document.querySelectorAll('[data-filter]')];
-const projectItems = [...document.querySelectorAll('[data-category]')];
-
-filterButtons.forEach((button) => {
-  button.addEventListener('click', () => {
-    filterButtons.forEach((item) => item.classList.toggle('active', item === button));
-    const filter = button.dataset.filter;
-    projectItems.forEach((item) => {
-      item.hidden = filter !== 'all' && item.dataset.category !== filter;
-    });
-  });
-});
-
-/* ============================================================
-   Copy helpers
-   ============================================================ */
-const toast = document.getElementById('toast');
-let toastTimer;
-
-const showToast = (message) => {
-  if (!toast) return;
-  toast.textContent = message;
-  toast.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
-};
-
-document.querySelectorAll('[data-copy]').forEach((button) => {
-  button.addEventListener('click', async (event) => {
-    event.preventDefault();
-    event.stopPropagation();
-    const value = button.dataset.copy || '';
-    try {
-      await navigator.clipboard.writeText(value);
-      showToast('تم نسخ البريد الإلكتروني');
-    } catch (_) {
-      showToast(value);
+const filterFunc = function (selectedValue) {
+  for (let i = 0; i < filterItems.length; i++) {
+    if (selectedValue === 'all' || selectedValue === filterItems[i].dataset.category) {
+      filterItems[i].classList.add('active');
+    } else {
+      filterItems[i].classList.remove('active');
     }
-  });
-});
+  }
+};
 
-/* ============================================================
-   Contact form → mailto (no third-party server)
-   ============================================================ */
+if (select) {
+  select.addEventListener('click', function () { elementToggleFunc(this); });
+}
+
+for (let i = 0; i < selectItems.length; i++) {
+  selectItems[i].addEventListener('click', function () {
+    const selectedValue = this.innerText.trim().toLowerCase();
+    if (selectValue) selectValue.innerText = this.innerText;
+    if (select) elementToggleFunc(select);
+    filterFunc(selectedValue);
+  });
+}
+
+let lastClickedBtn = filterBtn[0];
+
+for (let i = 0; i < filterBtn.length; i++) {
+  filterBtn[i].addEventListener('click', function () {
+    const selectedValue = this.innerText.trim().toLowerCase();
+    if (selectValue) selectValue.innerText = this.innerText;
+    filterFunc(selectedValue);
+    if (lastClickedBtn) lastClickedBtn.classList.remove('active');
+    this.classList.add('active');
+    lastClickedBtn = this;
+  });
+}
+
+/* contact form */
 const form = document.querySelector('[data-form]');
-const formInputs = [...document.querySelectorAll('[data-form-input]')];
+const formInputs = document.querySelectorAll('[data-form-input]');
 const formBtn = document.querySelector('[data-form-btn]');
 
-const syncFormState = () => {
-  if (!formBtn) return;
-  const complete = formInputs.every((input) => input.value.trim() !== '') && formInputs[1].checkValidity();
-  formBtn.disabled = !complete;
-};
+for (let i = 0; i < formInputs.length; i++) {
+  formInputs[i].addEventListener('input', function () {
+    if (!form || !formBtn) return;
+    if (form.checkValidity()) formBtn.removeAttribute('disabled');
+    else formBtn.setAttribute('disabled', '');
+  });
+}
 
-formInputs.forEach((input) => {
-  input.addEventListener('input', syncFormState);
-  input.addEventListener('change', syncFormState);
-});
+if (form) {
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    const data = new FormData(form);
+    const name = String(data.get('fullname') || '').trim();
+    const email = String(data.get('email') || '').trim();
+    const message = String(data.get('message') || '').trim();
+    const body = message + '\n\n—\n' + name + '\n' + email;
+    window.location.href = 'mailto:modweeb3@gmail.com?subject=' + encodeURIComponent('رسالة من ' + name) + '&body=' + encodeURIComponent(body);
+  });
+}
 
-form?.addEventListener('submit', (event) => {
-  event.preventDefault();
-  if (formBtn?.disabled) return;
-  const data = new FormData(form);
-  const name = String(data.get('fullname') || '').trim();
-  const email = String(data.get('email') || '').trim();
-  const subject = String(data.get('subject') || '').trim();
-  const type = String(data.get('type') || '').trim();
-  const message = String(data.get('message') || '').trim();
+/* page navigation */
+const navigationLinks = document.querySelectorAll('[data-nav-link]');
+const pages = document.querySelectorAll('[data-page]');
 
-  const body = `${message}\n\n—\nالاسم: ${name}\nالبريد: ${email}\nالنوع: ${type}`;
-  const mailto = `mailto:modweeb3@gmail.com?subject=${encodeURIComponent(`[${type}] ${subject}`)}&body=${encodeURIComponent(body)}`;
-  window.location.href = mailto;
-  showToast('جارٍ فتح تطبيق البريد برسالتك');
-});
+for (let i = 0; i < navigationLinks.length; i++) {
+  navigationLinks[i].addEventListener('click', function () {
+    const target = this.dataset.target;
+    for (let j = 0; j < pages.length; j++) {
+      if (pages[j].dataset.page === target) {
+        pages[j].classList.add('active');
+        navigationLinks[j].classList.add('active');
+        window.scrollTo(0, 0);
+      } else {
+        pages[j].classList.remove('active');
+        navigationLinks[j].classList.remove('active');
+      }
+    }
+    history.replaceState(null, '', '#' + target);
+  });
+}
 
-/* ============================================================
-   Article page: reading progress
-   ============================================================ */
+/* open tab from hash (blog cards return to #blog) */
+const initial = window.location.hash.slice(1);
+if (initial) {
+  const link = document.querySelector('[data-nav-link][data-target="' + initial + '"]');
+  if (link) link.click();
+}
+
+/* article reading progress */
 const progressBar = document.querySelector('.progress-bar');
 if (progressBar) {
-  const updateProgress = () => {
+  const updateProgress = function () {
     const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
-    progressBar.style.width = `${Math.min(100, Math.max(0, progress))}%`;
+    progressBar.style.width = (scrollable > 0 ? Math.min(100, (window.scrollY / scrollable) * 100) : 0) + '%';
   };
   window.addEventListener('scroll', updateProgress, { passive: true });
   updateProgress();
-}
-
-/* ============================================================
-   Boot
-   ============================================================ */
-document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = String(new Date().getFullYear()); });
-
-if (pages.length) {
-  const initial = window.location.hash.slice(1);
-  showPage(pageNames.includes(initial) ? initial : 'about', { updateHash: Boolean(initial) });
-  syncFormState();
 }
