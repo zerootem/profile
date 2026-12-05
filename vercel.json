@@ -4,7 +4,7 @@
   "installCommand": "echo no-dependencies",
   "buildCommand": "echo static-site",
   "outputDirectory": ".",
-  "cleanUrls": true,
+  "cleanUrls": false,
   "trailingSlash": false,
   "headers": [
     {
